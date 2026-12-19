@@ -1,6 +1,6 @@
 # Multi-arch build of LiteLLM
 # Source: https://github.com/BerriAI/litellm
-FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS builder
+FROM python:3.13-slim-bookworm@sha256:259123e71b6488a8f4e3fef8bbb35882348f8edbe7e824cdb70740c284a95183 AS builder
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY generate_prisma.py .
 RUN uv run python generate_prisma.py && rm generate_prisma.py
 
-FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS runtime
+FROM python:3.13-slim-bookworm@sha256:259123e71b6488a8f4e3fef8bbb35882348f8edbe7e824cdb70740c284a95183 AS runtime
 
 WORKDIR /app
 
