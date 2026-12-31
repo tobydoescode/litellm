@@ -28,10 +28,13 @@ jobs:
       - uses: docker/setup-buildx-action@v4
 
       - name: Install validation tools
+        env:
+          # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
+          ACTIONLINT_VERSION: "1.7.7"
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends shellcheck
-          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash -s -- 1.7.7
+          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash -s -- "$ACTIONLINT_VERSION"
           sudo mv actionlint /usr/local/bin/actionlint
 
       - name: Validate shell scripts

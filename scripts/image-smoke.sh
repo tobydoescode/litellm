@@ -3,7 +3,9 @@ set -euo pipefail
 
 IMAGE="${LITELLM_SMOKE_IMAGE:-litellm:smoke}"
 PORT="${LITELLM_SMOKE_PORT:-14000}"
-POSTGRES_IMAGE="${LITELLM_SMOKE_POSTGRES_IMAGE:-postgres:16-alpine}"
+# renovate: datasource=docker depName=postgres
+POSTGRES_DEFAULT_IMAGE="postgres:16-alpine"
+POSTGRES_IMAGE="${LITELLM_SMOKE_POSTGRES_IMAGE:-$POSTGRES_DEFAULT_IMAGE}"
 
 RUN_ID="$(date +%s)-$$"
 NETWORK="litellm-smoke-${RUN_ID}"
