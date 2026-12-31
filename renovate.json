@@ -1,14 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.2.0", "docker:pinDigests"],
+  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.3.1", "docker:pinDigests"],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
   },
   "packageRules": [
     {
-      "description": "Patch updates need review here, unlike the shared default",
-      "matchUpdateTypes": ["patch"],
+      "description": "Every update needs review here, unlike the shared default, which automerges patch updates and releases of the owner's own repositories",
+      "matchUpdateTypes": ["patch", "minor"],
       "automerge": false
     },
     {
