@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.1.0", "docker:pinDigests"],
+  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.2.0", "docker:pinDigests"],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
