@@ -1,12 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "docker:pinDigests"],
-  "assignees": ["tobydoescode"],
+  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.1.0", "docker:pinDigests"],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
   },
   "packageRules": [
+    {
+      "description": "Patch updates need review here, unlike the shared default",
+      "matchUpdateTypes": ["patch"],
+      "automerge": false
+    },
     {
       "description": "Require review for LiteLLM and Prisma updates",
       "matchPackageNames": ["litellm", "prisma"],
@@ -23,18 +27,6 @@
       "description": "Require review for GitHub Actions updates",
       "matchManagers": ["github-actions"],
       "automerge": false
-    },
-    {
-      "description": "Delay minor updates",
-      "matchUpdateTypes": ["minor"],
-      "automerge": false,
-      "minimumReleaseAge": "7 days"
-    },
-    {
-      "description": "Delay major updates",
-      "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "minimumReleaseAge": "30 days"
     }
   ]
 }
